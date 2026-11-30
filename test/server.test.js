@@ -11,3 +11,13 @@ test("lists only the caller's organisation invoices", () => {
 test("rejects anonymous callers", () => {
   assert.strictEqual(route({ headers: {}, url: "/invoices" })[0], 401);
 });
+test("downloads an invoice by id", () => {
+  const [status, body] = route({ headers: { "x-user": "alice" }, url: "/invoices/inv_1" });
+  assert.strictEqual(status, 200);
+  assert.strictEqual(body.id, "inv_1");
+});
+test("prevents cross-organization invoice access", () => {
+  const [status, body] = route({ headers: { "x-user": "alice" }, url: "/invoices/inv_2" });
+  assert.strictEqual(status, 404);
+  assert.deepStrictEqual(body, { error: "not found" });
+});

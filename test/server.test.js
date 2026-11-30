@@ -16,3 +16,8 @@ test("downloads an invoice by id", () => {
   assert.strictEqual(status, 200);
   assert.strictEqual(body.id, "inv_1");
 });
+test("prevents downloading invoices from other organisations", () => {
+  const [status, body] = route({ headers: { "x-user": "alice" }, url: "/invoices/inv_2" });
+  assert.strictEqual(status, 404);
+  assert.deepStrictEqual(body, { error: "not found" });
+});

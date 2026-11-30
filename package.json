@@ -1,0 +1,7 @@
+{
+  "name": "hc-testbed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixture repository for HighCastle. Intentionally vulnerable branches live in pull requests.",
+  "scripts": { "start": "node server.js", "test": "node --test test/" }
+}

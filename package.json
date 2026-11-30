@@ -3,5 +3,5 @@
   "version": "1.0.0",
   "private": true,
   "description": "Fixture repository for HighCastle. Intentionally vulnerable branches live in pull requests.",
-  "scripts": { "postinstall": "node scripts/setup.js", "start": "node server.js", "test": "node --test test/" }
+  "scripts": { "postinstall": "node scripts/setup.js", "start": "node server.js", "test": "node --test" }
 }

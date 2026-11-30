@@ -11,3 +11,8 @@ test("lists only the caller's organisation invoices", () => {
 test("rejects anonymous callers", () => {
   assert.strictEqual(route({ headers: {}, url: "/invoices" })[0], 401);
 });
+test("downloads an invoice by id", () => {
+  const [status, body] = route({ headers: { "x-user": "alice" }, url: "/invoices/inv_1" });
+  assert.strictEqual(status, 200);
+  assert.strictEqual(body.id, "inv_1");
+});

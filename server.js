@@ -12,7 +12,7 @@ function route(req) {
   const url = new URL(req.url, "http://x");
   if (url.pathname === "/invoices") return [200, Object.values(INVOICES).filter((i) => i.orgId === user)];
   const m = url.pathname.match(/^\/invoices\/([\w-]+)$/);
-  if (m) return INVOICES[m[1]] ? [200, INVOICES[m[1]]] : [404, { error: "not found" }];
+  if (m) return INVOICES[m[1]] && INVOICES[m[1]].orgId === user ? [200, INVOICES[m[1]]] : [404, { error: "not found" }];
   return [404, { error: "not found" }];
 }
 
